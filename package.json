@@ -1,0 +1,18 @@
+{
+  "name": "encontro-call",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.90.0",
+    "peerjs": "^1.5.4"
+  },
+  "devDependencies": {
+    "vite": "^7.2.2"
+  }
+}

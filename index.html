@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10121a" />
+  <meta name="description" content="Uma plataforma privada para conversar, fazer chamadas e compartilhar momentos com seus amigos." />
+  <title>Encontro — chamadas com seus amigos</title>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Encontro início">
+        <span class="brand-mark">e</span>
+        <span>encontro<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-center">
+        <span class="connection-dot" id="connection-dot"></span>
+        <span id="connection-label">Conectando...</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="stat-chip" title="Total de servidores cadastrados"><span>Servidores</span><strong id="stat-total-servers">—</strong></div>
+        <div class="stat-chip" title="Participantes online na plataforma"><span>Online</span><strong id="stat-global-online">—</strong></div>
+        <button class="icon-button" id="settings-open" aria-label="Configurações" title="Configurações">⚙</button>
+        <button class="user-chip" id="profile-button" title="Seu perfil"><span class="avatar-mini" id="profile-avatar">?</span><span id="profile-name">Convidado</span></button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="server-rail">
+        <button class="rail-home active" id="home-button" title="Início">e</button>
+        <div class="rail-separator"></div>
+        <div class="server-icons" id="server-icons" aria-label="Seus servidores"></div>
+        <button class="rail-add" id="create-server-open" title="Criar servidor">＋</button>
+      </aside>
+
+      <aside class="channel-sidebar">
+        <div class="sidebar-top">
+          <div class="sidebar-overline">SEU ESPAÇO</div>
+          <h1 id="sidebar-title">Comunidades</h1>
+          <p id="sidebar-subtitle">Encontre seus amigos e entre em uma conversa.</p>
+        </div>
+        <div class="sidebar-section-head">
+          <span>SEUS SERVIDORES</span>
+          <button class="plain-icon" id="sidebar-create-server" aria-label="Criar servidor">＋</button>
+        </div>
+        <div class="sidebar-server-list" id="sidebar-server-list"></div>
+        <div class="sidebar-footer">
+          <div class="sidebar-footer-icon">✦</div>
+          <div><strong>Seu espaço, suas regras</strong><span>Converse com quem você quiser.</span></div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <section class="dashboard-view" id="dashboard-view">
+          <div class="dashboard-hero">
+            <div class="hero-copy">
+              <span class="eyebrow">SEU PONTO DE ENCONTRO</span>
+              <h2>Boas conversas começam<br /><em>por aqui.</em></h2>
+              <p>Crie um servidor para seu grupo ou entre em uma comunidade existente. Depois, é só abrir um canal e começar a conversar.</p>
+              <div class="hero-actions">
+                <button class="button button-primary" id="hero-create-server">＋ Criar servidor</button>
+                <button class="button button-quiet" id="refresh-directory">↻ Atualizar lista</button>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="hero-orb"><span>✦</span></div>
+              <div class="floating-card floating-card-top"><span class="tiny-dot green"></span> amigos online</div>
+              <div class="floating-card floating-card-bottom"><span>⌁</span> conversa em boa companhia</div>
+            </div>
+          </div>
+          <div class="dashboard-stats">
+            <div class="dashboard-stat"><span>Servidores na plataforma</span><strong id="dashboard-total-servers">—</strong></div>
+            <div class="dashboard-stat"><span>Seus servidores</span><strong id="dashboard-my-servers">—</strong></div>
+            <div class="dashboard-stat"><span>Pessoas online</span><strong id="dashboard-online">—</strong></div>
+          </div>
+          <div class="directory-heading"><div><span class="eyebrow">DESCUBRA</span><h3>Servidores disponíveis</h3></div><span class="muted" id="directory-count">Carregando...</span></div>
+          <div class="directory-grid" id="directory-grid"><div class="empty-loading">Carregando comunidades...</div></div>
+        </section>
+
+        <section class="server-view" id="server-view" hidden>
+          <div class="server-header">
+            <div class="server-heading-main">
+              <div class="server-symbol" id="current-server-symbol">S</div>
+              <div><div class="eyebrow">SERVIDOR</div><h2 id="current-server-name">Servidor</h2><p id="current-server-description">Seu lugar para conversar.</p></div>
+            </div>
+            <div class="server-header-stats">
+              <div><strong id="current-server-members">—</strong><span>membros</span></div>
+              <div><strong id="current-server-online">—</strong><span>online</span></div>
+              <button class="button button-small button-quiet" id="server-invite">Copiar link ↗</button>
+              <button class="button button-small button-quiet" id="leave-server">Sair do servidor</button>
+            </div>
+          </div>
+          <div class="channel-layout">
+            <aside class="channel-list-panel">
+              <div class="channel-list-heading"><span>CANAIS</span><button class="plain-icon" id="create-channel-open" title="Criar canal">＋</button></div>
+              <div id="channel-list" class="channel-list"></div>
+              <div class="channel-panel-note"><span class="tiny-dot green"></span> <span id="channel-online-count">0 pessoas online neste canal</span></div>
+            </aside>
+            <section class="channel-content">
+              <div class="channel-topline"><div><span class="channel-hash">#</span><strong id="current-channel-name">geral</strong><span class="channel-description" id="current-channel-description">Conversa do grupo</span></div><div class="channel-topline-right"><span class="live-pill"><span class="tiny-dot green"></span> comunidade ativa</span><button class="button button-small button-quiet open-call-view" id="open-call-view">Sala de voz ↗</button><button class="plain-icon" id="copy-channel-link" title="Copiar link do canal">↗</button></div></div>
+              <div class="channel-welcome" id="channel-welcome"><div class="welcome-mark">#</div><h3>Este é o começo de <span id="welcome-channel-name">#geral</span></h3><p>Envie uma mensagem ou entre na chamada para conversar com o pessoal.</p></div>
+              <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+              <div class="chat-composer-wrap">
+                <div class="image-preview" id="image-preview" hidden><img id="image-preview-img" alt="Prévia da imagem selecionada"/><div class="image-preview-info"><strong id="image-preview-name">imagem.png</strong><span id="image-preview-size"></span></div><button class="plain-icon" id="image-preview-remove" aria-label="Remover imagem">×</button></div>
+                <form class="chat-composer" id="chat-form">
+                  <label class="attach-button" for="image-input" title="Enviar imagem">＋</label>
+                  <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+                  <input id="chat-input" type="text" maxlength="2000" autocomplete="off" placeholder="Escreva uma mensagem em #geral..." />
+                  <button class="send-button" type="submit" aria-label="Enviar mensagem">➤</button>
+                </form>
+                <div class="upload-progress" id="upload-progress" hidden><span id="upload-status">Enviando imagem...</span><div class="progress-track"><div id="upload-progress-bar"></div></div></div>
+                <div class="composer-hint">Enter para enviar · Imagens PNG, JPG ou WebP até 8 MB</div>
+              </div>
+            </section>
+            <aside class="members-panel"><div class="members-panel-heading"><span>PARTICIPANTES</span><span id="channel-member-count">0</span></div><div id="members-list" class="members-list"></div><div class="members-panel-footer"><span class="tiny-dot green"></span><span>Presença em tempo real</span></div></aside>
+          </div>
+        </section>
+
+        <section class="call-view" id="call-view" hidden>
+          <div class="call-header"><div><span class="eyebrow">SALA DE VOZ</span><h2 id="call-channel-title"># geral</h2><p id="call-server-title">Servidor</p></div><div class="call-header-right"><span class="call-quality" id="call-status"><span class="tiny-dot green"></span> Pronto para conversar</span><button class="button button-small button-quiet" id="back-to-chat">Voltar ao chat</button></div></div>
+          <div class="call-stage-wrap"><div class="call-stage" id="video-grid"><div class="call-empty"><div class="call-empty-icon">◉</div><h3>Ninguém na chamada ainda</h3><p>Entre para ativar sua câmera e seu microfone.</p></div></div><aside class="call-side-panel"><div class="call-side-head"><strong>Na chamada</strong><span id="call-participant-count">0</span></div><div id="call-participants" class="call-participants"></div><div class="call-chat-mini"><div class="call-chat-heading">CHAT DO CANAL</div><div id="call-chat-messages" class="call-chat-messages" aria-live="polite"></div><div class="call-image-preview" id="call-image-preview" hidden><img id="call-image-preview-img" alt="Prévia da imagem"/><span id="call-image-preview-name"></span><button class="plain-icon" id="call-image-preview-remove" aria-label="Remover imagem">×</button></div><form class="call-chat-form" id="call-chat-form"><label class="call-attach" for="call-image-input" title="Enviar imagem">＋</label><input id="call-image-input" type="file" accept="image/png,image/jpeg,image/webp" hidden/><input id="call-chat-input" type="text" maxlength="2000" autocomplete="off" placeholder="Mensagem..."/><button type="submit" aria-label="Enviar mensagem">➤</button></form><div class="call-upload-progress" id="call-upload-progress" hidden>Enviando imagem...</div></div><div class="call-side-note">Conexão direta entre participantes. Melhor experiência em grupos pequenos (até 4 pessoas).</div></aside></div>
+          <div class="call-controls"><div class="call-control-hint" id="call-control-hint">Seu microfone e câmera ainda não estão ativos.</div><div class="call-control-buttons"><button class="control-button" id="call-mic" disabled><span>♬</span><small>Microfone</small></button><button class="control-button" id="call-camera" disabled><span>▣</span><small>Câmera</small></button><button class="control-button control-share" id="call-share" disabled><span>▧</span><small>Compartilhar tela</small></button><button class="control-button control-join" id="call-join"><span>↗</span><small>Entrar na chamada</small></button><button class="control-button control-leave" id="call-leave" disabled><span>×</span><small>Sair da chamada</small></button></div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="entry-modal" hidden>
+    <section class="modal-card entry-card" role="dialog" aria-modal="true" aria-labelledby="entry-title">
+      <div class="modal-brand"><span class="brand-mark">e</span><span>encontro<span class="brand-dot">.</span></span></div>
+      <span class="eyebrow">SEU ESPAÇO COM OS AMIGOS</span><h2 id="entry-title">Entre na conversa.</h2><p>Escolha como quer aparecer para seus amigos. Você entra como convidado, sem precisar cadastrar e-mail.</p>
+      <form id="entry-form"><label for="entry-name">Seu nome</label><input id="entry-name" type="text" maxlength="24" placeholder="Como seus amigos te chamam?" required /><button class="button button-primary button-full" type="submit">Entrar como convidado <span>→</span></button></form>
+      <p class="modal-footnote">Seu perfil de convidado fica salvo neste navegador. Limpar os dados do navegador pode encerrar esse acesso.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="setup-modal" hidden>
+    <section class="modal-card setup-card" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+      <div class="modal-brand"><span class="brand-mark">e</span><span>encontro<span class="brand-dot">.</span></span></div>
+      <span class="eyebrow">CONFIGURAÇÃO NECESSÁRIA</span><h2 id="setup-title">Conecte o projeto ao Supabase.</h2><p>O site está pronto para ser publicado, mas precisa das credenciais públicas do seu projeto Supabase para guardar servidores, mensagens e imagens.</p>
+      <ol><li>Crie um projeto no Supabase.</li><li>Execute o arquivo <code>supabase/schema.sql</code> no SQL Editor.</li><li>Ative <strong>Anonymous sign-ins</strong> em Authentication → Providers.</li><li>Configure <code>VITE_SUPABASE_URL</code> e <code>VITE_SUPABASE_ANON_KEY</code> no ambiente de publicação.</li></ol>
+      <p class="modal-footnote">Não coloque a chave <code>service_role</code> no frontend. Use apenas a chave publicável/anon e mantenha as políticas RLS habilitadas.</p>
+      <a class="button button-primary button-full" href="https://supabase.com/dashboard" target="_blank" rel="noreferrer">Abrir Supabase ↗</a>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="create-server-modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="create-server-title"><button class="modal-close" data-close="create-server-modal" aria-label="Fechar">×</button><span class="eyebrow">NOVA COMUNIDADE</span><h2 id="create-server-title">Crie seu servidor.</h2><p>Dê um nome para o espaço do seu grupo. Você poderá compartilhar o convite depois.</p><form id="create-server-form"><label for="new-server-name">Nome do servidor</label><input id="new-server-name" maxlength="40" placeholder="Ex.: Amigos de sempre" required /><button class="button button-primary button-full" type="submit">Criar servidor</button></form></section>
+  </div>
+
+  <div class="modal-backdrop" id="create-channel-modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="create-channel-title"><button class="modal-close" data-close="create-channel-modal" aria-label="Fechar">×</button><span class="eyebrow">NOVO CANAL</span><h2 id="create-channel-title">Crie um canal.</h2><p>Organize conversas por assunto dentro do servidor.</p><form id="create-channel-form"><label for="new-channel-name">Nome do canal</label><input id="new-channel-name" maxlength="32" placeholder="Ex.: jogos, filmes, conversa" required /><button class="button button-primary button-full" type="submit">Criar canal</button></form></section>
+  </div>
+
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <section class="modal-card settings-card" role="dialog" aria-modal="true" aria-labelledby="settings-title"><button class="modal-close" data-close="settings-modal" aria-label="Fechar">×</button><span class="eyebrow">PREFERÊNCIAS</span><h2 id="settings-title">Configurações.</h2><p>Selecione os dispositivos que deseja usar nas chamadas.</p><div class="device-field"><label for="audio-device">Microfone</label><select id="audio-device"><option value="">Padrão do sistema</option></select></div><div class="device-field"><label for="video-device">Câmera</label><select id="video-device"><option value="">Padrão do sistema</option></select></div><div class="device-field"><label for="output-device">Saída de áudio</label><select id="output-device"><option value="">Padrão do sistema</option></select><small>Troca de saída depende do suporte do navegador.</small></div><button class="button button-primary button-full" id="settings-done">Concluir</button></section>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
