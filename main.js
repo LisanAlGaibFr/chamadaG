@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import Peer from 'peerjs';
-import { APP_CONFIG } from '../config.js';
+import { APP_CONFIG } from './config.js';
 import './styles.css';
 
 const $ = (id) => document.getElementById(id);
